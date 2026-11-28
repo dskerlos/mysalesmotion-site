@@ -118,6 +118,7 @@
 
   /* Assessment */
   .assess-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 36px; }
+  .referral { display: inline-block; background: var(--red-tint); color: var(--red-deep); border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-weight: 600; margin-bottom: 14px; }
   .assess { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
   .qcol { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -467,6 +468,7 @@
     <div class="wrap">
       <div class="assess-head">
         <div>
+          <p class="referral" id="referral" hidden></p>
           <p class="eyebrow">The assessment</p>
           <h2>Does revenue run without you?</h2>
         </div>
@@ -856,6 +858,19 @@
 
   var scoreLabels = ['Not true', 'Partly', 'True'];
   var $ = function (id) { return document.getElementById(id); };
+
+  // Partner links: ?from=allen-cobb#assessment shows "Shared with you by Allen Cobb"
+  // and puts the name in the summary the founder sends back.
+  var referrer = '';
+  try {
+    var rawFrom = new URLSearchParams(window.location.search).get('from') || '';
+    var parts = rawFrom.replace(/[^A-Za-z' _+-]/g, '').split(/[ _+-]+/).filter(Boolean).slice(0, 4);
+    referrer = parts.map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(); }).join(' ').slice(0, 40);
+  } catch (e) { referrer = ''; }
+  if (referrer) {
+    $('referral').textContent = 'Shared with you by ' + referrer;
+    $('referral').hidden = false;
+  }
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   // Build the context questions
@@ -976,7 +991,9 @@
     var a = picked('ctxA'), b = picked('ctxB'), c = picked('ctxC');
     $('ctxNote').hidden = a !== 3;
 
-    var lines = ['Dino,', '', 'I took the assessment at sustainablesalessolutions.com.', '', 'Total: ' + total + ' of 24'];
+    var lines = ['Dino,', '', 'I took the assessment at sustainablesalessolutions.com.'];
+    if (referrer) lines.push(referrer + ' passed it along.');
+    lines.push('', 'Total: ' + total + ' of 24');
     totals.forEach(function (t, i) { lines.push(sections[i].name + ': ' + t + ' of 6'); });
     var lowLabel = lows.length === 4 ? 'all four tied' : joinNames(lowNames);
     lines.push(allTop ? 'Lowest section: none' : 'Lowest section: ' + lowLabel);
