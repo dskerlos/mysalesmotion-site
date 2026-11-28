@@ -174,6 +174,18 @@
   .send .btn { width: 100%; }
   .send small { color: var(--ink-soft); font-size: 0.86rem; overflow-wrap: anywhere; }
   .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-size: 0.9rem; color: var(--ink-soft); text-decoration: underline; cursor: pointer; align-self: flex-start; }
+  .sendform { display: flex; flex-direction: column; gap: 10px; }
+  .fld { display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); }
+  .fld i { font-style: normal; font-weight: 400; }
+  .fld input, .fld textarea { font-family: var(--body); font-size: 1rem; font-weight: 400; line-height: 1.4; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; width: 100%; }
+  .fld textarea { resize: vertical; min-height: 76px; }
+  .fld input:focus, .fld textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .send .err { color: var(--red-deep); font-size: 0.9rem; font-weight: 600; }
+  .send .btn[disabled] { opacity: .6; cursor: default; }
+  .sent { background: var(--red-tint); border-radius: 6px; padding: 14px; font-size: 0.95rem; }
+  .sent b { display: block; font-family: var(--display); font-size: 1.05rem; margin-bottom: 4px; }
+  a.linkbtn { display: inline-block; }
 
   /* How it works */
   .two { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -472,7 +484,7 @@
           <p class="eyebrow">The assessment</p>
           <h2>Does revenue run without you?</h2>
         </div>
-        <p class="lede">There are twelve statements, and they take about five minutes. The standard is simple, and it's whether revenue would survive a month without you. Your answers stay in your browser, and nobody sees them unless you send them.</p>
+        <p class="lede">There are twelve statements, and they take about five minutes. The standard is simple, and it's whether revenue would survive a month without you. Your answers stay in your browser, and nobody sees them unless you send them.<span id="countNote" hidden> The page keeps a count of visits and finished assessments, with no names and no answers attached.</span></p>
         <p class="prose">Score each statement <b>2</b> if it's true and consistent, <b>1</b> if it's partly true or true some weeks, and <b>0</b> if it isn't true.</p>
       </div>
 
@@ -501,6 +513,17 @@
           <div class="send" id="send" hidden>
             <h3>Want a second opinion?</h3>
             <p class="hint">Send me your total and your lowest section, and you'll get back the first move I'd make in your situation. It's one reply, written for you, with no sequence behind it.</p>
+            <button class="btn solid" type="button" id="sendOpen" hidden>Send my score to Dino</button>
+            <div class="sendform" id="sendForm" hidden>
+              <label class="fld">Your name<input type="text" id="sendName" autocomplete="name" maxlength="80"></label>
+              <label class="fld">Your email<input type="email" id="sendEmail" autocomplete="email" maxlength="120" inputmode="email"></label>
+              <label class="fld"><span>Anything you want me to know <i>(optional)</i></span><textarea id="sendNote" rows="3" maxlength="1200"></textarea></label>
+              <input class="trap" type="checkbox" id="sendTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="err" id="sendErr" role="alert" hidden></p>
+              <button class="btn solid" type="button" id="sendBtn">Send it</button>
+              <small>This sends your score, your answers, and what you typed here to me by email. It doesn't put you on a list.</small>
+            </div>
+            <p class="sent" id="sendDone" role="status" hidden></p>
             <a class="btn solid" id="mailBtn" href="mailto:dskerlos@salesxceleration.com">Email my score to Dino</a>
             <button class="btn line" type="button" id="copyBtn">Copy my score</button>
             <small>Or write to dskerlos@salesxceleration.com</small>
@@ -821,6 +844,37 @@
 (function () {
   var EMAIL = 'dskerlos@salesxceleration.com';
 
+  // Send form. A Web3Forms access key turns on the in-page "Send my score to Dino" form.
+  // The key is public by design. Leave it empty and the page falls back to the visitor's own mail app.
+  var FORM_KEY = '8f104b76-270c-49cd-b526-8d10b2ed2ab8';
+  var FORM_URL = 'https://api.web3forms.com/submit';
+
+  // Count. An Umami website id turns on an anonymous count of visits, starts, finishes, and sends.
+  // Event names only. No answers, scores, names, or emails go to the counter.
+  var COUNT_ID = '';
+  var COUNT_SRC = 'https://cloud.umami.is/script.js';
+  var COUNT_DOMAINS = 'www.sustainablesalessolutions.com';
+
+  var isId = function (s) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s); };
+  var formOn = isId(FORM_KEY);
+  var countOn = isId(COUNT_ID);
+  var counted = {}, waiting = [];
+  function track(name) { try { window.umami.track(name); } catch (e) {} }
+  function count(name) {
+    if (!countOn || counted[name]) return;
+    counted[name] = true;
+    if (window.umami && window.umami.track) track(name); else waiting.push(name);
+  }
+  if (countOn) {
+    var cs = document.createElement('script');
+    cs.defer = true; cs.src = COUNT_SRC;
+    cs.setAttribute('data-website-id', COUNT_ID);
+    cs.setAttribute('data-domains', COUNT_DOMAINS);
+    cs.setAttribute('data-do-not-track', 'true');
+    cs.onload = function () { if (window.umami && window.umami.track) waiting.splice(0).forEach(track); };
+    document.head.appendChild(cs);
+  }
+
   var context = [
     { id: 'ctxA', label: 'Who runs sales today?', opts: [
       'I do. I am the main seller.',
@@ -941,12 +995,28 @@
   function joinNames(list) { if (list.length === 1) return list[0]; if (list.length === 2) return list[0] + ' and ' + list[1]; return list.slice(0, -1).join(', ') + ', and ' + list[list.length - 1]; }
 
   var summary = '';
+  var latest = null;
+  var sendState = 'closed'; // closed, open, sending, failed, done
+
+  function paintSend() {
+    var done = sendState === 'done', failed = sendState === 'failed';
+    $('sendOpen').hidden = !formOn || sendState !== 'closed';
+    $('sendForm').hidden = !formOn || sendState === 'closed' || done;
+    $('sendDone').hidden = !done;
+    var quiet = formOn && !failed;
+    $('mailBtn').className = quiet ? 'linkbtn' : 'btn solid';
+    $('mailBtn').textContent = quiet ? 'Or send it from your own email' : 'Email my score to Dino';
+    $('mailBtn').hidden = done;
+    $('sendBtn').disabled = sendState === 'sending';
+    $('sendBtn').className = failed ? 'btn line' : 'btn solid';
+    $('sendBtn').textContent = sendState === 'sending' ? 'Sending' : (failed ? 'Try again' : 'Send it');
+  }
 
   function score() {
-    var answered = 0, total = 0, totals = [], q = 0;
+    var answered = 0, total = 0, totals = [], answers = [], q = 0;
     sections.forEach(function (s) {
       var t = 0;
-      s.items.forEach(function () { q += 1; var v = picked('q' + q); if (v !== null) { answered += 1; t += v; } });
+      s.items.forEach(function () { q += 1; var v = picked('q' + q); answers.push(v); if (v !== null) { answered += 1; t += v; } });
       totals.push(t); total += t;
     });
     var done = answered === 12;
@@ -967,7 +1037,10 @@
     $('hint').hidden = done;
     $('result').hidden = !done;
     $('send').hidden = !done;
-    if (!done) return;
+    paintSend();
+    if (answered > 0) count('assessment-started');
+    if (!done) { latest = null; return; }
+    count('assessment-finished');
 
     var band = bands.filter(function (b) { return total >= b.min; })[0];
     $('bandTitle').textContent = band.title;
@@ -1003,6 +1076,7 @@
     lines.push('Annual revenue: ' + (c === null ? 'not answered' : context[2].opts[c]));
     lines.push('', 'My name and company:', '');
     summary = lines.join('\n');
+    latest = { total: total, totals: totals, answers: answers, allTop: allTop, lowLabel: lowLabel, band: band.title, a: a, b: b, c: c };
     var subject = 'My score is ' + total + ' of 24' + (allTop ? '' : ', lowest section ' + lowLabel);
     $('mailBtn').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary);
   }
@@ -1021,11 +1095,85 @@
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(summary).then(ok, fallback); } else { fallback(); }
   });
 
+  function sendErr(msg) { $('sendErr').textContent = msg; $('sendErr').hidden = !msg; }
+
+  function sendDone(name) {
+    var box = $('sendDone');
+    box.textContent = '';
+    box.appendChild(el('b', null, 'Thanks, ' + name.split(' ')[0] + '.'));
+    box.appendChild(document.createTextNode('I have your score, and you\u2019ll get one reply back from me with the first move I\u2019d make.'));
+    sendState = 'done'; sendErr(''); paintSend();
+  }
+
+  function sendFail() {
+    sendState = 'failed'; paintSend();
+    sendErr('That didn\u2019t go through. You can try again, or use the button below to send it from your own email.');
+    count('send-failed');
+  }
+
+  function sendNow() {
+    if (!formOn || !latest || sendState === 'sending' || sendState === 'done') return;
+    var name = $('sendName').value.replace(/\s+/g, ' ').trim();
+    var email = $('sendEmail').value.trim();
+    var note = $('sendNote').value.trim();
+    if (!name) { sendErr('Add your name so I know who I\u2019m writing back to.'); $('sendName').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { sendErr('That email address doesn\u2019t look right.'); $('sendEmail').focus(); return; }
+    sendErr('');
+    if ($('sendTrap').checked) { sendDone(name); return; }
+
+    var L = latest;
+    var said = function (list, i) { return i === null ? 'not answered' : list.opts[i]; };
+    var payload = {
+      access_key: FORM_KEY,
+      subject: 'Assessment result from ' + name + ', ' + L.total + ' of 24' + (L.allTop ? '' : ', lowest ' + L.lowLabel),
+      from_name: 'Does revenue run without you?',
+      name: name,
+      email: email,
+      message: note || 'No note.',
+      'Total': L.total + ' of 24',
+      'Read': L.band,
+      'Lowest section': L.allTop ? 'none' : L.lowLabel
+    };
+    sections.forEach(function (s, i) { payload[s.name] = L.totals[i] + ' of 6 (statements scored ' + L.answers.slice(i * 3, i * 3 + 3).join(', ') + ')'; });
+    payload['Who runs sales'] = said(context[0], L.a);
+    payload['People carrying a quota'] = said(context[1], L.b);
+    payload['Annual revenue'] = said(context[2], L.c);
+    if (referrer) payload['Shared by'] = referrer;
+
+    sendState = 'sending'; paintSend();
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(FORM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      return r.json().then(function (j) { return r.ok && j && j.success === true; }, function () { return false; });
+    }).then(function (ok) {
+      clearTimeout(timer);
+      if (ok) { count('result-sent'); sendDone(name); } else { sendFail(); }
+    }).catch(function () { clearTimeout(timer); sendFail(); });
+  }
+
+  $('sendOpen').addEventListener('click', function () {
+    sendState = 'open'; paintSend(); count('send-opened');
+    $('sendName').focus();
+  });
+  $('sendBtn').addEventListener('click', sendNow);
+  ['sendName', 'sendEmail'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sendNow(); } });
+  });
+  $('mailBtn').addEventListener('click', function () { count('mail-opened'); });
+  $('copyBtn').addEventListener('click', function () { count('score-copied'); });
+
   $('resetBtn').addEventListener('click', function () {
+    sendState = 'closed'; sendErr('');
     form.reset(); score();
     $('assessment').scrollIntoView();
   });
 
+  if (countOn) $('countNote').hidden = false;
   score();
 })();
 </script>
