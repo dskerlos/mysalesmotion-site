@@ -368,6 +368,8 @@
     .board { position: static; }
   }
 </style>
+<!-- Anonymous count of visits and assessment events. It runs on the live domain only. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cecc3e80-a998-465c-ab78-07d21104a1b2" data-domains="www.sustainablesalessolutions.com" data-do-not-track="true"></script>
 </head>
 <body>
 
@@ -849,15 +851,13 @@
   var FORM_KEY = '8f104b76-270c-49cd-b526-8d10b2ed2ab8';
   var FORM_URL = 'https://api.web3forms.com/submit';
 
-  // Count. An Umami website id turns on an anonymous count of visits, starts, finishes, and sends.
-  // Event names only. No answers, scores, names, or emails go to the counter.
-  var COUNT_ID = '';
-  var COUNT_SRC = 'https://cloud.umami.is/script.js';
-  var COUNT_DOMAINS = 'www.sustainablesalessolutions.com';
+  // Count. The Umami script tag in the head turns on an anonymous count of visits, starts, finishes, and sends.
+  // Event names only. No answers, scores, names, or emails go to the counter. Remove the tag to turn the count off.
+  var countTag = document.querySelector('script[data-website-id]');
 
   var isId = function (s) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s); };
   var formOn = isId(FORM_KEY);
-  var countOn = isId(COUNT_ID);
+  var countOn = !!countTag;
   var counted = {}, waiting = [];
   function track(name) { try { window.umami.track(name); } catch (e) {} }
   function count(name) {
@@ -865,15 +865,7 @@
     counted[name] = true;
     if (window.umami && window.umami.track) track(name); else waiting.push(name);
   }
-  if (countOn) {
-    var cs = document.createElement('script');
-    cs.defer = true; cs.src = COUNT_SRC;
-    cs.setAttribute('data-website-id', COUNT_ID);
-    cs.setAttribute('data-domains', COUNT_DOMAINS);
-    cs.setAttribute('data-do-not-track', 'true');
-    cs.onload = function () { if (window.umami && window.umami.track) waiting.splice(0).forEach(track); };
-    document.head.appendChild(cs);
-  }
+  if (countOn) countTag.addEventListener('load', function () { if (window.umami && window.umami.track) waiting.splice(0).forEach(track); });
 
   var context = [
     { id: 'ctxA', label: 'Who runs sales today?', opts: [
