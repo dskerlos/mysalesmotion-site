@@ -223,7 +223,7 @@
   .facts li:last-child { border-bottom: 1px solid var(--line); }
   .facts .k { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding-top: 4px; }
   .contact { background: var(--tint); }
-  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
   .way { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); min-width: 0; }
   .way:hover { border-color: var(--red); }
   .way .k { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
@@ -528,6 +528,7 @@
             <p class="sent" id="sendDone" role="status" hidden></p>
             <a class="btn solid" id="mailBtn" href="mailto:dskerlos@salesxceleration.com">Email my score to Dino</a>
             <button class="btn line" type="button" id="copyBtn">Copy my score</button>
+            <a class="btn line" id="bookBtn" href="https://bookme.name/dinoSX/lite/book-time-with-dino" target="_blank" rel="noopener">Book 30 minutes with Dino</a>
             <small>Or write to dskerlos@salesxceleration.com</small>
             <button class="linkbtn" type="button" id="resetBtn">Start over</button>
           </div>
@@ -826,6 +827,7 @@
         </div>
       </div>
       <div class="ways">
+        <a class="way" href="https://bookme.name/dinoSX/lite/book-time-with-dino" target="_blank" rel="noopener"><span class="k">Book 30 minutes</span><span class="v">Pick a time on my calendar</span></a>
         <a class="way" href="mailto:dskerlos@salesxceleration.com"><span class="k">Email</span><span class="v">dskerlos@salesxceleration.com</span></a>
         <a class="way" href="tel:+19193891742"><span class="k">Phone</span><span class="v">919-389-1742</span></a>
         <a class="way" href="https://www.linkedin.com/in/dinoskerlos/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/dinoskerlos</span></a>
