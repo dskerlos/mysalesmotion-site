@@ -486,7 +486,7 @@
           <p class="eyebrow">The assessment</p>
           <h2>Does revenue run without you?</h2>
         </div>
-        <p class="lede">There are twelve statements, and they take about five minutes. The standard is simple, and it's whether revenue would survive a month without you. Your answers stay in your browser, and nobody sees them unless you send them.<span id="countNote" hidden> The page keeps a count of visits and finished assessments, with no names and no answers attached.</span></p>
+        <p class="lede">There are twelve statements, and they take about five minutes. You'll learn something about your own sales process from it, whether or not you ever talk to me. The standard is simple, and it's whether revenue would survive a month without you. Your answers stay in your browser, and nobody sees them unless you send them.<span id="countNote" hidden> The page keeps a count of visits and finished assessments, with no names and no answers attached.</span></p>
         <p class="prose">Score each statement <b>2</b> if it's true and consistent, <b>1</b> if it's partly true or true some weeks, and <b>0</b> if it isn't true.</p>
       </div>
 
@@ -509,6 +509,8 @@
             <p id="bandText"></p>
             <p id="lowText"></p>
             <p class="callout" id="ruleText"></p>
+            <p id="exText" hidden></p>
+            <p class="callout" id="ctxSolo" hidden>You sell alone and want to step back. Every statement you scored 0 or 1 is something that has to exist before someone else can carry the number.</p>
             <p class="callout" id="ctxNote" hidden>With a dedicated sales leader owning the number, this assessment reads easy. Hand it to that person and compare notes.</p>
           </div>
 
@@ -519,11 +521,12 @@
             <div class="sendform" id="sendForm" hidden>
               <label class="fld">Your name<input type="text" id="sendName" autocomplete="name" maxlength="80"></label>
               <label class="fld">Your email<input type="email" id="sendEmail" autocomplete="email" maxlength="120" inputmode="email"></label>
+              <label class="fld">Your company (and division, if you answered for one)<input type="text" id="sendCompany" autocomplete="organization" maxlength="120"></label>
               <label class="fld"><span>Anything you want me to know <i>(optional)</i></span><textarea id="sendNote" rows="3" maxlength="1200"></textarea></label>
               <input class="trap" type="checkbox" id="sendTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="err" id="sendErr" role="alert" hidden></p>
               <button class="btn solid" type="button" id="sendBtn">Send it</button>
-              <small>This sends your score, your answers, and what you typed here to me by email. It doesn't put you on a list.</small>
+              <small id="sendPriv">This sends your score, your answers, and what you typed here to me by email. I keep it confidential. Nobody else sees it, and it doesn't put you on a list.</small>
             </div>
             <p class="sent" id="sendDone" role="status" hidden></p>
             <a class="btn solid" id="mailBtn" href="mailto:dskerlos@salesxceleration.com">Email my score to Dino</a>
@@ -574,12 +577,12 @@
           <div class="card">
             <h3>Sales Process</h3>
             <p class="q">Does a deal advance the same way no matter who runs it?</p>
-            <p>The stages get written down, with clear rules for when a deal moves forward, so a deal can travel from first meeting to signed without you stepping in.</p>
+            <p>The stages get written down, with clear guidelines for when a deal moves forward, so a deal can travel from first meeting to signed without you stepping in.</p>
           </div>
           <div class="card">
             <h3>Sales Math</h3>
             <p class="q">Can you see the number coming?</p>
-            <p>Close rates come from the data. You know how much pipeline this quarter needs to hit next quarter, and the forecast gets built deal by deal on evidence.</p>
+            <p>You know from the data what share of the prospects you quote end up buying. You know how much pipeline this quarter needs to hit next quarter, and you can forecast new business within about 10 percent.</p>
           </div>
           <div class="card">
             <h3>Sales Rhythm</h3>
@@ -788,6 +791,7 @@
             <ul class="lines">
               <li>You sell to other businesses, and a sale takes more than one conversation.</li>
               <li>You have three to ten salespeople and no head of sales.</li>
+              <li>You sell everything yourself today and want to hand it off in the next year or two.</li>
               <li>You're the founder or CEO, and you're still running sales.</li>
             </ul>
           </div>
@@ -871,31 +875,35 @@
 
   var context = [
     { id: 'ctxA', label: 'Who runs sales today?', opts: [
-      'I do. I am the main seller.',
+      'I do, and I want to hand it off in the next year or two.',
+      'I do, and I plan to keep doing it.',
       'I manage one or two reps, along with everything else I run.',
       'There is a team, but the deals that matter still come to me.',
       'A dedicated sales leader owns the number.' ] },
     { id: 'ctxB', label: 'How many people carry a quota, counting you if you sell?', opts: ['Just me', '1 to 2', '3 to 10', 'More than 10'] },
-    { id: 'ctxC', label: 'Annual revenue, roughly', opts: ['Under $5M', '$5M to $15M', '$15M to $50M', 'Over $50M'] }
+    { id: 'ctxC', label: 'Annual revenue of the business or division you’re answering for, roughly', opts: ['Under $5M', '$5M to $15M', '$15M to $50M', 'Over $50M'] }
   ];
 
   var sections = [
-    { name: 'Sales Strategy', ask: 'Do you know which customers are your best fit, and why they pick you?', items: [
-      'You can say in one sentence why customers pick you over the other options, and your last three customers would give you roughly the same reason.',
+    { name: 'Sales Strategy', ask: 'Do you know which customers are your best fit, and why they pick you?',
+      example: 'When one ten million dollar family business got consistent about who it reached out to and how it spoke to them, it grew, and about three years later a Fortune 500 company acquired it.', items: [
+      'You can say in one sentence why customers pick you over the other options, and three out of four of your customers would give you roughly the same reason.',
       'You can describe your best customers well enough that someone else could go find 50 more companies just like them.',
       'Why your customers bought, and what it fixed for them, is written down in their own words, not just in your head.' ] },
-    { name: 'Sales Process', ask: 'Does a deal advance the same way no matter who runs it?', items: [
-      'A written sales process exists, with stages and clear rules for when a deal moves forward.',
+    { name: 'Sales Process', ask: 'Does a deal advance the same way no matter who runs it?',
+      example: 'When one client rebuilt how it develops new business, it added close to a dozen new accounts in a year.', items: [
+      'A written sales process exists, with stages and clear guidelines for when a deal moves forward.',
       'A deal can travel from first meeting to signed without you personally stepping in.',
       'When a deal is lost, the real reason gets captured, and something changes because of it.' ] },
-    { name: 'Sales Math', ask: 'Can you see the number coming?', items: [
-      'You know your close rate from first meeting to won. From the data, not from gut.',
+    { name: 'Sales Math', ask: 'Can you see the number coming?',
+      example: 'After one client started reading its sales numbers every week, its first quarter beat its goal by 24 percent.', items: [
+      'You know what percentage of the prospects you quote end up buying. From the data, not from gut.',
       'You know how much new pipeline has to come in this quarter to hit next quarter’s number.',
-      'The forecast you would show your bank is built deal by deal, on evidence, not on feel.' ] },
+      'You can forecast next quarter’s new business within about 10 percent.' ] },
     { name: 'Sales Rhythm', ask: 'Does the selling get better without you pushing?', items: [
-      'Sales conversations are recorded and reviewed, so the selling improves between deals.',
+      'Sales calls are recorded, with the buyer’s okay, and someone reviews them. The seller gets to focus on the buyer instead of on notes, and the selling improves between deals.',
       'A pipeline review happens every week, on schedule, whether or not you are there.',
-      'The CRM stays current because the weekly rhythm requires it, not because you chase people.' ] }
+      'The CRM stays current because the weekly rhythm requires it, not because someone chases it.' ] }
   ];
 
   var bands = [
@@ -918,6 +926,7 @@
   if (referrer) {
     $('referral').textContent = 'Shared with you by ' + referrer;
     $('referral').hidden = false;
+    $('sendPriv').textContent = 'This sends your score, your answers, and what you typed here to me by email. I keep it confidential. Nobody else sees it, including ' + referrer + ', and it doesn\'t put you on a list.';
   }
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -927,7 +936,7 @@
   var ctxHead = el('div', 'ghead');
   ctxHead.appendChild(el('span', 'sec', 'Before you start'));
   ctxHead.appendChild(el('span', 'ask', 'Three questions that set your context'));
-  ctxHead.appendChild(el('span', 'note', 'These aren’t scored. They change what your score means.'));
+  ctxHead.appendChild(el('span', 'note', 'These aren’t scored. They change what your score means. If your company has more than one division, pick one and answer every question for that division.'));
   ctxGroup.appendChild(ctxHead);
   context.forEach(function (c) {
     var fs = el('fieldset', 'ctx');
@@ -1055,8 +1064,15 @@
     $('lowText').textContent = lowLine;
     $('ruleText').textContent = rule;
 
+    // One client result for the section the reader is told to start with. Sales Rhythm has none yet.
+    var startAt = allTop ? -1 : (lows.indexOf(0) !== -1 ? 0 : lows[0]);
+    var example = startAt >= 0 ? (sections[startAt].example || '') : '';
+    $('exText').textContent = example;
+    $('exText').hidden = !example;
+
     var a = picked('ctxA'), b = picked('ctxB'), c = picked('ctxC');
-    $('ctxNote').hidden = a !== 3;
+    $('ctxSolo').hidden = a !== 0;
+    $('ctxNote').hidden = a !== 4;
 
     var lines = ['Dino,', '', 'I took the assessment at sustainablesalessolutions.com.'];
     if (referrer) lines.push(referrer + ' passed it along.');
@@ -1110,6 +1126,7 @@
     var name = $('sendName').value.replace(/\s+/g, ' ').trim();
     var email = $('sendEmail').value.trim();
     var note = $('sendNote').value.trim();
+    var company = $('sendCompany').value.replace(/\s+/g, ' ').trim();
     if (!name) { sendErr('Add your name so I know who I\u2019m writing back to.'); $('sendName').focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { sendErr('That email address doesn\u2019t look right.'); $('sendEmail').focus(); return; }
     sendErr('');
@@ -1119,10 +1136,11 @@
     var said = function (list, i) { return i === null ? 'not answered' : list.opts[i]; };
     var payload = {
       access_key: FORM_KEY,
-      subject: 'Assessment result from ' + name + ', ' + L.total + ' of 24' + (L.allTop ? '' : ', lowest ' + L.lowLabel),
+      subject: 'Assessment result from ' + name + (company ? ' (' + company + ')' : '') + ', ' + L.total + ' of 24' + (L.allTop ? '' : ', lowest ' + L.lowLabel),
       from_name: 'Does revenue run without you?',
       name: name,
       email: email,
+      'Company': company || 'Not given',
       message: note || 'No note.',
       'Total': L.total + ' of 24',
       'Read': L.band,
@@ -1155,7 +1173,7 @@
     $('sendName').focus();
   });
   $('sendBtn').addEventListener('click', sendNow);
-  ['sendName', 'sendEmail'].forEach(function (id) {
+  ['sendName', 'sendEmail', 'sendCompany'].forEach(function (id) {
     $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sendNow(); } });
   });
   $('mailBtn').addEventListener('click', function () { count('mail-opened'); });
