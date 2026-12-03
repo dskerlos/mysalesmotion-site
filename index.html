@@ -255,6 +255,15 @@
   .posts a:hover { color: var(--red); }
   .asks li { font-family: var(--display); font-weight: 500; font-size: 1.12rem; line-height: 1.3; }
   .story .also { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(245, 245, 244, .22); color: var(--on-dark-soft); max-width: 60ch; }
+  .story .voices { margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(245, 245, 244, .22); }
+  .story .voices .cap { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-soft); margin: 0 0 22px; }
+  .story .voices .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .story .voices figure { margin: 0; }
+  .story .voices blockquote { font-family: var(--body); font-weight: 400; font-size: 1.08rem; line-height: 1.6; max-width: none; color: var(--on-dark); }
+  .story .voices figcaption { margin-top: 14px; font-size: 0.92rem; color: var(--on-dark-soft); }
+  .story .voices figcaption b { display: block; color: var(--on-dark); font-weight: 600; }
+  .story .voices figcaption a { color: var(--on-dark-soft); text-underline-offset: 3px; }
+  @media (max-width: 760px) { .story .voices .grid { grid-template-columns: 1fr; gap: 30px; } }
 
   /* Problem section, rebuilt: quote cards, one dark panel, marker lists */
   .qcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
@@ -712,7 +721,19 @@
         <p class="mid">We put in consistency first, in how things got done, who we reached out to, and how we spoke to those prospects. Then we put in visibility and accountability.</p>
         <p class="end">The company grew, and about three years later a Fortune 500 company acquired it.</p>
       </blockquote>
-      <p class="also">At another client, a rebuilt business development process added close to a dozen new accounts in a year.</p>
+      <div class="voices">
+        <p class="cap">In their words</p>
+        <div class="grid">
+          <figure>
+            <blockquote><p>“Having an experienced and successful leader like Dino, someone whom the team respected and trusted, was key to our success and my ability to focus on other responsibilities as CEO. Having Dino lead and grow the account executive team while also building an outbound sales development representative team, led to significant growth at Magnus, which was critical to our successful exit in 2019.”</p></blockquote>
+            <figcaption><b>Brian Biddulph-Krentar</b>Former CEO, Magnus Health · <a href="https://www.linkedin.com/in/dinoskerlos/details/recommendations/" target="_blank" rel="noopener">on LinkedIn</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>“L&amp;M hired Dino to come in and help us with our Business Development process. As a direct result of a more focused approach and metrics around our customer visits, we have added close to a dozen new clients … with significant volume.”</p></blockquote>
+            <figcaption><b>Greg Cardamone</b>General Manager, L&amp;M Companies · <a href="https://www.linkedin.com/in/dinoskerlos/details/recommendations/" target="_blank" rel="noopener">on LinkedIn</a></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
