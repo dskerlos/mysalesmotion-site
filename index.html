@@ -228,7 +228,9 @@
   .facts li:last-child { border-bottom: 1px solid var(--line); }
   .facts .k { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding-top: 4px; }
   .contact { background: var(--tint); }
-  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+  .contact .two > div:last-child { padding-top: 33px; }
+  .closer { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.2; text-wrap: balance; margin-top: clamp(36px, 5vw, 56px); }
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
   .way { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); min-width: 0; }
   .way:hover { border-color: var(--red); }
   .way .k { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
@@ -244,6 +246,7 @@
   h3.h { font-size: clamp(1.4rem, 2.4vw, 1.85rem); }
   .lines { margin: 0; padding: 0; list-style: none; }
   .lines li { padding: 15px 0; border-top: 1px solid var(--line); }
+  .lines.closed li:last-child { border-bottom: 1px solid var(--line); }
   .lines.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
   .pull { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.2; text-wrap: balance; margin-top: 36px; max-width: 24em; }
   .steps { margin-top: 28px; border-top: 2px solid var(--ink); }
@@ -336,6 +339,7 @@
     .board { position: static; max-height: none; overflow: visible; }
     .area { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .two, .promise { grid-template-columns: minmax(0, 1fr); }
+    .contact .two > div:last-child { padding-top: 0; }
     .step, .qa { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .panel, .promise-panel { grid-template-columns: minmax(0, 1fr); }
     .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -559,7 +563,7 @@
         <div class="card">
           <p class="tag">The first choice</p>
           <h3>Hire a full-time sales leader</h3>
-          <p>That costs around $300,000 a year.</p>
+          <p>All in, with salary, commission, and benefits, that costs around $300,000 a year.</p>
         </div>
         <div class="card">
           <p class="tag">The second choice</p>
@@ -611,7 +615,7 @@
             <div class="rail" aria-hidden="true"></div>
             <div class="body">
               <h3>I look before I change anything</h3>
-              <p>I sit in on your forecast call, ride along on live sales calls, talk with every rep one on one, and pull the numbers. You get a one-page read in plain language on what's working, what's broken, and why.</p>
+              <p>I sit in on your forecast call, review sales calls, talk with every rep one on one, and pull the numbers. You get a one-page read in plain language on what's working, what's broken, and why.</p>
               <p>Then a working session with you and your leadership team sets the annual sales target and the quarterly goals, and we agree on the three biggest issues before anything gets built. From there I lead the sales team.</p>
             </div>
           </div>
@@ -657,14 +661,16 @@
       </div>
 
       <div class="sub">
-        <h3 class="h">What it asks of you</h3>
-        <ul class="signs">
+        <div class="two">
+          <h3 class="h">What it asks of you</h3>
+          <ul class="lines closed">
           <li>Real authority over the sales team, the same as a full-time head of sales would have.</li>
           <li>A seat for sales in your leadership meetings.</li>
           <li>A willingness to make the people decisions we agree on.</li>
           <li>An open door for honest feedback on people, process, and policy.</li>
           <li>One full quarter of patience. It usually takes that long to change how a team sells and to build pipeline, and the measurable results show up in the months after.</li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -702,7 +708,7 @@
           <p class="lede">A 40-person company can now have what used to take a sales operations department. Here's where it has earned its place so far.</p>
         </div>
         <div class="stack">
-          <ul class="lines">
+          <ul class="lines closed">
             <li>Every sales conversation gets captured and turned into something the company knows, so the knowledge stays when a rep leaves.</li>
             <li>The problem your customers came to you with, and what changed once it was solved, ends up in writing in their own words.</li>
             <li>The CRM reflects what happened on the calls, so nobody has to chase reps to update it.</li>
@@ -763,7 +769,7 @@
         </div>
         <div class="stack">
           <p>I've led sales teams for 25 years, and I've been a fractional sales leader since 2020. Most of that time has gone to one problem, which is getting a company from founder-led growth to growth that doesn't depend on the founder.</p>
-          <p>Sustainable Sales Solutions is a solo practice, on purpose. When you hire me, you get me, on your team's calls and in your pipeline review.</p>
+          <p>Sustainable Sales Solutions is a solo practice, on purpose. When you hire me, you get me, in your team meetings and in your pipeline review.</p>
           <ul class="facts">
             <li><span class="k">Works with</span><span>B2B companies that already have salespeople, no head of sales, and a founder or CEO still running sales</span></li>
             <li><span class="k">Most often in</span><span>Manufacturing, construction, SaaS, and professional services, with HR services and other industries along the way. The industry matters less than how you sell, which is to other businesses, over more than one conversation.</span></li>
@@ -816,11 +822,10 @@
           </div>
           <p class="lede">A first call takes 30 minutes. If you've taken the assessment, your answers are the agenda and there's nothing to prepare.</p>
           <p>There's no pitch deck. If the real problem turns out to be something other than sales leadership, I'll say so and point you to someone who fits.</p>
-          <p><b>If you're the bottleneck in your own sales team, that's a fixable problem.</b></p>
         </div>
         <div>
           <h3 class="h" style="margin-bottom:16px">What I'll ask you</h3>
-          <ul class="lines asks">
+          <ul class="lines asks closed">
             <li>Walk me through a normal week. Where does selling fit in it?</li>
             <li>Take the last deal you closed. Where did it need you personally?</li>
             <li>What's the revenue number this year, and what has to be true in the pipeline for it to happen?</li>
@@ -828,6 +833,7 @@
           </ul>
         </div>
       </div>
+      <p class="closer">If you're the bottleneck in your own sales team, that's a fixable problem.</p>
       <div class="ways">
         <a class="way" href="https://bookme.name/dinoSX/lite/book-time-with-dino" target="_blank" rel="noopener"><span class="k">Book 30 minutes</span><span class="v">Pick a time on my calendar</span></a>
         <a class="way" href="mailto:dskerlos@salesxceleration.com"><span class="k">Email</span><span class="v">dskerlos@salesxceleration.com</span></a>
