@@ -431,7 +431,7 @@
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .also-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
   @media (max-width: 760px) { .signs.two-up { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 560px) { .nav a.link { display: none; } }
+  @media (max-width: 560px) { .nav a.link:not(.home) { display: none; } .nav a.home { padding: 10px 4px; } }
 </style>
 <!-- Anonymous count of visits. It runs on the live domain only. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cecc3e80-a998-465c-ab78-07d21104a1b2" data-domains="www.sustainablesalessolutions.com" data-do-not-track="true"></script>
@@ -442,6 +442,7 @@
   <div class="wrap">
     <a class="brand" href="../" aria-label="Sustainable Sales Solutions, home"><img src="../logo-mark.png" alt=""><span class="wm"><b>Sustainable</b><span>Sales Solutions</span></span></a>
     <nav class="nav" aria-label="Main">
+      <a class="link home" href="../">Home</a>
       <a class="link" href="../#about">About Dino</a>
       <a class="btn solid" href="../assessment/" data-from><span class="l">Take the assessment</span><span class="s">Assessment</span></a>
     </nav>
